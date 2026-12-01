@@ -136,8 +136,8 @@ button:focus-visible{outline:3px solid #8baaf1;outline-offset:2px}
 <label class="field">Минимальный денежный резерв, ₽<input id="reserve" type="number" min="0" step="10000" value="600000"></label><p class="hint">Резерв по умолчанию равен одному месяцу постоянных расходов. Это настраиваемый контрольный порог, а не расчёт всех предстоящих обязательств.</p><p class="hint">Налог и ДДС рассчитаны по упрощённым допущениям. Все расходы и налог оплачиваются в месяц начисления; остаток дебиторской задолженности на начало периода равен нулю.</p>
 <button id="reset" type="button">Сбросить параметры</button></aside>
 <section class="panel"><div class="actions"><h2 style="margin:0">Финансовый дашборд</h2><button id="export" type="button">Экспорт CSV</button></div>
-<p id="activeScenario" style="font-weight:700;color:#3158a5;margin:10px 0 16px">Активный сценарий: исходный</p><div class="metrics"><div class="metric"><small>Выручка за 12 мес.</small><strong id="mRevenue">—</strong><em>по начислению</em></div><div class="metric"><small>Операционная прибыль</small><strong id="mProfit">—</strong><em>за 12 месяцев</em></div><div class="metric"><small>Операционная рентабельность</small><strong id="mMargin">—</strong><em>прибыль / выручка</em></div><div class="metric"><small>Деньги на конец периода</small><strong id="mCash">—</strong><em>расчётный остаток</em></div></div>
-<div class="charts"><div class="chart"><h3>Выручка и операционная прибыль, ₽</h3><svg id="chartPnl" class="plot" role="img" aria-label="График выручки и операционной прибыли"></svg><div class="legend"><span><i class="dot" style="background:#527ce7"></i>Выручка</span><span><i class="dot" style="background:#27ae96"></i>Прибыль</span></div></div><div class="chart"><h3>Остаток денежных средств, ₽</h3><svg id="chartCash" class="plot" role="img" aria-label="График остатка денежных средств"></svg><div class="legend"><span><i class="dot" style="background:#8c70d6"></i>Остаток</span><span><i class="dot" style="background:#df6572"></i>Кассовый разрыв</span><span><i class="dot" style="background:#c18b39"></i>Ниже резерва / линия резерва</span></div></div></div>
+<p id="activeScenario" style="font-weight:700;color:#3158a5;margin:10px 0 16px">Активный сценарий: исходный</p><div class="metrics"><div class="metric"><small>Выручка за 12 мес.</small><strong id="mRevenue">—</strong><em>по начислению</em></div><div class="metric"><small>Чистая прибыль</small><strong id="mProfit">—</strong><em>за 12 месяцев</em></div><div class="metric"><small>Рентабельность по чистой прибыли</small><strong id="mMargin">—</strong><em>прибыль / выручка</em></div><div class="metric"><small>Деньги на конец периода</small><strong id="mCash">—</strong><em>расчётный остаток</em></div></div>
+<div class="charts"><div class="chart"><h3>Выручка и чистая прибыль, ₽</h3><svg id="chartPnl" class="plot" role="img" aria-label="График выручки и чистой прибыли"></svg><div class="legend"><span><i class="dot" style="background:#527ce7"></i>Выручка</span><span><i class="dot" style="background:#27ae96"></i>Прибыль</span></div></div><div class="chart"><h3>Остаток денежных средств, ₽</h3><svg id="chartCash" class="plot" role="img" aria-label="График остатка денежных средств"></svg><div class="legend"><span><i class="dot" style="background:#8c70d6"></i>Остаток</span><span><i class="dot" style="background:#df6572"></i>Кассовый разрыв</span><span><i class="dot" style="background:#c18b39"></i>Ниже резерва / линия резерва</span></div></div></div>
 <div id="status" class="warning ok" role="status" aria-live="polite"></div><section class="diagnosis owner-section" aria-label="Заключение для собственника"><h3>Заключение для собственника</h3><div id="ownerConclusion" aria-live="polite"></div><p>Вывод сформирован автоматически по упрощённой модели. Это расчётный сценарий, а не гарантия достижения результата. Проверка платёжного календаря и реализуемости решений обязательна.</p></section><section class="diagnosis diagnosis-details" aria-label="Финансовая диагностика"><details><summary><span class="diagnosis-summary-title">Финансовый аналитик</span><span class="diagnosis-summary-hint">Подробные расчёты, чувствительность и управленческие гипотезы</span></summary><div id="diagnosis" aria-live="polite"></div><p>Автоматическая диагностика по формулам модели, без ИИ. Сценарные эффекты не являются прогнозом достижимости и не учитывают взаимосвязи параметров.</p></details></section><section class="simulator"><h3>Симулятор управленческих решений</h3><p>Изменения применяются к исходному сценарию одновременно. Проверяйте решения до применения. Исходные параметры сохраняются для сравнения и возврата.</p><div class="sim-controls"><label>Сократить постоянные расходы на, ₽/мес.<input id="simFixed" type="number" min="0" step="10000" value="0"></label><label>Снизить переменные затраты на, п. п.<input id="simVariable" type="number" min="0" max="100" step="0.5" value="0"></label><label>Ускорить оплаты на, п. п.<input id="simPaid" type="number" min="0" max="100" step="1" value="0"></label></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><button id="applySim" type="button">Применить решения</button><button id="returnBase" type="button" style="background:#e8eefb;color:#234a9d">Вернуться к исходному</button></div><div id="simError" role="status" aria-live="polite"></div><div class="sim-highlights" id="simHighlights" aria-label="Ключевые эффекты управленческих решений"></div><div class="sim-scroll-hint">← Прокрутите таблицу в сторону, чтобы увидеть все значения →</div><div class="sim-results" tabindex="0" role="region" aria-label="Сравнение показателей до и после решений, таблица с горизонтальной прокруткой"><table><thead><tr><th>Показатель</th><th>Исходный</th><th>После изменений</th><th>Разница</th></tr></thead><tbody id="simTable"></tbody></table></div><p>«Сколько денег нужно, чтобы не уйти в минус» — сумма для покрытия самого глубокого отрицательного остатка на конец месяца. «Сколько денег не хватает до безопасного резерва» — недостаток до установленного резерва. Эти суммы не складываются. Расчёт не учитывает внутримесячные платежи. Расчёт не моделирует даты платежей, затраты на внедрение решений и их достижимость.</p></section><div class="liquidity-note">Оценка основана на остатках на конец месяца. Внутримесячные кассовые разрывы и сроки конкретных платежей не моделируются.</div><div class="tablewrap"><table><thead><tr><th>Показатель</th><th id="planTitle" colspan="12">Помесячный план — исходный сценарий</th></tr></thead><tbody id="table"></tbody></table></div>
 <div class="foot">Рабочая демонстрационная модель. Введённые параметры сохраняются в браузере этого устройства. Не включает НДС, CAPEX, кредиты, амортизацию, запасы и полноценный баланс. Формулы и ограничения описаны в docs/METHODOLOGY.md.</div></section></div></main>
 <script>
@@ -149,7 +149,7 @@ const el=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0}).format(n);
 const money=n=>fmt(n)+" ₽";
 const monetaryIds=["revenue","fixed","opening","reserve","simFixed"];
-const parseInput=value=>Number(String(value).replace(/[\s\u00a0\u202f]/g,"").replace(",","."));
+const parseInput=value=>{const v=String(value).replace(/[\s\u00a0\u202f]/g,"").replace(",",".");return v===""?NaN:Number(v)};
 const num=id=>parseInput(el(id).value);
 const formatMoneyInput=id=>{const input=el(id),n=parseInput(input.value);if(input.value.trim()!==""&&Number.isFinite(n))input.value=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(n).replace(/[\u00a0\u202f]/g," ");};
 monetaryIds.forEach(id=>{const input=el(id);input.type="text";input.inputMode="decimal";input.addEventListener("blur",()=>formatMoneyInput(id));input.addEventListener("change",()=>formatMoneyInput(id));});
@@ -176,18 +176,18 @@ function showDiagnosis(rows,reserve,p){
  const loss=rows.find(r=>r.profit<0),negativeFlow=rows.find(r=>r.flow<0),minCash=Math.min(...rows.map(r=>r.cash)),minMonth=rows.find(r=>r.cash===minCash).month;
  const rev=sum(rows,"revenue"),profit=sum(rows,"profit"),gap=Math.max(0,reserve-minCash);
  const facts=[
- loss?"Операционный убыток впервые возникает в месяце "+loss.month+".":"Операционных убытков по месяцам нет.",
+ loss?"Чистый убыток впервые возникает в месяце "+loss.month+".":"Чистых убытков по месяцам нет.",
  negativeFlow?"Отрицательный чистый денежный поток впервые возникает в месяце "+negativeFlow.month+".":"Отрицательного чистого денежного потока по месяцам нет.",
  "Минимальный остаток на конец месяца: "+money(minCash)+" (месяц "+minMonth+").",
  gap>0?"Максимальный дефицит относительно заданного резерва: "+money(gap)+".":"Остатки на конец каждого месяца не ниже заданного резерва.",
- "Операционный результат за 12 месяцев: "+money(profit)+"."
+ "Чистая прибыль за 12 месяцев: "+money(profit)+"."
  ];
  section("Факты по расчётам",facts);
- const onePoint=rev/100,oneHundred=12*100000;
+ const variableCut=Math.min(1,p.variable),fixedCut=Math.min(100000,p.fixed),paidIncrease=Math.min(1,100-p.paid);const onePoint=rev*variableCut/100,oneHundred=12*fixedCut;
  const sensitivity=[
- "Снижение доли переменных затрат на 1 п. п. увеличит операционную прибыль на "+money(onePoint)+" за год при неизменной выручке и прочих параметрах.",
- "Сокращение постоянных расходов на 100 000 ₽ в месяц увеличит операционную прибыль и конечный денежный остаток на "+money(oneHundred)+" за год при прочих равных.",
- "Увеличение доли оплат текущего месяца на 1 п. п. (если она не выше 99%) увеличит конечный денежный остаток на "+money(rows[11].revenue/100)+" при текущем допущении об отсрочке; операционная прибыль не изменится."
+ "Снижение доли переменных затрат на "+variableCut+" п. п. увеличит чистую прибыль на "+money(onePoint)+" за год при неизменной выручке и прочих параметрах.",
+ "Сокращение постоянных расходов на "+money(fixedCut)+" в месяц увеличит чистую прибыль и конечный денежный остаток на "+money(oneHundred)+" за год при прочих равных.",
+ "Увеличение доли оплат текущего месяца на "+paidIncrease+" п. п. увеличит конечный денежный остаток на "+money(rows[11].revenue*paidIncrease/100)+" при текущем допущении об отсрочке; чистая прибыль не изменится."
  ];
  if(p.paid>=100)sensitivity[2]="Доля оплат текущего месяца уже 100%; увеличить её в пределах модели невозможно.";
  section("Чувствительность: расчётные эффекты",sensitivity);
@@ -205,7 +205,7 @@ function showOwnerConclusion(rows,baseRows,reserve,isApplied){
  const now=evaluate(rows),before=evaluate(baseRows);
  const negative=rows.filter(r=>r.cash<0).map(r=>r.month);
  const below=rows.filter(r=>r.cash<reserve).map(r=>r.month);
- const result=now.profit>0?"За 12 месяцев модель показывает операционную прибыль "+money(now.profit)+".":now.profit<0?"За 12 месяцев модель показывает операционный убыток "+money(Math.abs(now.profit))+".":"За 12 месяцев операционный результат равен нулю.";
+ const result=now.profit>0?"За 12 месяцев модель показывает чистую прибыль "+money(now.profit)+".":now.profit<0?"За 12 месяцев модель показывает операционный убыток "+money(Math.abs(now.profit))+".":"За 12 месяцев операционный результат равен нулю.";
  const cashExplanation=now.profit>0&&rows.some(r=>r.flow<0)?" Компания может быть прибыльной, но испытывать нехватку денег. Причины необходимо проверить: сроки поступления оплат от покупателей, график обязательных платежей и другие денежные операции.":"";
  const lossMonths=rows.filter(r=>r.profit<0).map(r=>r.month);
  const negativeFlowMonths=rows.filter(r=>r.flow<0).map(r=>r.month);
@@ -215,16 +215,16 @@ function showOwnerConclusion(rows,baseRows,reserve,isApplied){
  }else if(now.profit<0){
   verdict="КРИТИЧЕСКАЯ СИТУАЦИЯ: за год бизнес работает с операционным убытком"+(negative.length?", при этом прогнозируется нехватка денег.":"; при положительном денежном остатке компания расходует финансовый запас на покрытие убытков. Необходимо восстановить прибыльность.");
  }else if(now.profit===0){
-  verdict="ПОВЫШЕННЫЙ РИСК: бизнес не формирует операционную прибыль"+(negative.length||below.length?", а запас денег недостаточен.":". Необходимо проверить устойчивость модели.");
+  verdict="ПОВЫШЕННЫЙ РИСК: бизнес не формирует чистую прибыль"+(negative.length||below.length?", а запас денег недостаточен.":". Необходимо проверить устойчивость модели.");
  }else if(negative.length||below.length){
   verdict="ПОВЫШЕННЫЙ РИСК: бизнес прибыльный по расчёту, но денег"+(negative.length?" не хватает для покрытия платежей в отдельные месяцы.":" недостаточно для установленного резерва.");
  }else{
   verdict="УСТОЙЧИВАЯ СИТУАЦИЯ ПО МОДЕЛИ: бизнес прибыльный, остатки денег неотрицательны, установленный резерв соблюдается на конец каждого месяца.";
  }
  const level=now.profit<0?"critical":(now.profit===0||negative.length||below.length)?"caution":"healthy";
- const profitability=now.profit<0?{level:"critical",title:"Убыточность",detail:"Операционный убыток за год: "+money(Math.abs(now.profit))+". Необходимо восстановить прибыльность."}:now.profit===0?{level:"caution",title:"Безубыточность",detail:"Операционная прибыль равна нулю. Запаса устойчивости по прибыли нет."}:{level:"healthy",title:"Прибыльный бизнес",detail:"Операционная прибыль за год: "+money(now.profit)+"."};
+ const profitability=now.profit<0?{level:"critical",title:"Убыточность",detail:"Чистый убыток за год: "+money(Math.abs(now.profit))+". Необходимо восстановить прибыльность."}:now.profit===0?{level:"caution",title:"Безубыточность",detail:"Чистая прибыль равна нулю. Запаса устойчивости по прибыли нет."}:{level:"healthy",title:"Прибыльный бизнес",detail:"Чистая прибыль за год: "+money(now.profit)+"."};
  const liquidity=negative.length?{level:"critical",title:"Дефицит денежных средств",detail:"Отрицательный остаток на конец "+negative.length+" мес. Минимальный остаток: "+money(now.min)+"."}:below.length?{level:"caution",title:"Резерв недостаточен",detail:"Остаток ниже целевого резерва в "+below.length+" мес. Минимум: "+money(now.min)+"."}:{level:"healthy",title:"Резерв соблюдается",detail:"Минимальный остаток на конец месяца: "+money(now.min)+". Контроль внутримесячных платежей требуется отдельно."};
- const levelInfo={critical:{icon:"●",label:now.profit<0?(negative.length?"Критическая ситуация: убытки и дефицит денег":"Критическая ситуация с прибыльностью"):"Критическая ситуация с ликвидностью"},caution:{icon:"▲",label:now.profit===0?"Риск: нет операционной прибыли":"Повышенный риск ликвидности"},healthy:{icon:"✓",label:"Устойчивое состояние по модели"}}[level];
+ const levelInfo={critical:{icon:"●",label:now.profit<0?(negative.length?"Критическая ситуация: убытки и дефицит денег":"Критическая ситуация с прибыльностью"):"Критическая ситуация с ликвидностью"},caution:{icon:"▲",label:now.profit===0?"Риск: нет чистой прибыли":"Повышенный риск ликвидности"},healthy:{icon:"✓",label:"Устойчивое состояние по модели"}}[level];
  const verdictCard=document.createElement("div");verdictCard.className="owner-verdict "+level;
  const verdictHead=document.createElement("div");verdictHead.className="owner-verdict-head";
  const verdictIcon=document.createElement("span");verdictIcon.className="owner-verdict-icon";verdictIcon.setAttribute("aria-hidden","true");verdictIcon.textContent=levelInfo.icon;
@@ -239,7 +239,7 @@ function showOwnerConclusion(rows,baseRows,reserve,isApplied){
  if(isApplied){
   const deltaProfit=now.profit-before.profit,deltaCash=now.cash-before.cash;
   const describe=(v)=>v>0?"увеличилась на "+money(v):v<0?"сократилась на "+money(Math.abs(v)):"не изменилась";
-  add("Что изменили управленческие решения","По сравнению с исходным сценарием операционная прибыль "+describe(deltaProfit)+", а сумма денег на конец года "+describe(deltaCash)+". Это совместный расчётный эффект введённых решений, без оценки затрат и сроков их реализации.");
+  add("Что изменили управленческие решения","По сравнению с исходным сценарием чистая прибыль "+describe(deltaProfit)+", а сумма денег на конец года "+describe(deltaCash)+". Это совместный расчётный эффект введённых решений, без оценки затрат и сроков их реализации.");
  }else{
   add("Как оценить предлагаемые решения","Ниже в симуляторе можно изменить расходы и скорость поступления оплат, затем нажать «Применить решения». Здесь появится сравнение с исходным сценарием.");
  }
@@ -254,7 +254,7 @@ function showOwnerConclusion(rows,baseRows,reserve,isApplied){
  const nextSteps=now.profit<0
   ?"В первую очередь разработать план восстановления операционной прибыльности: проверить маржинальность продаж, цены, объёмы, переменные и постоянные расходы. Определить, какие изменения позволят выйти на безубыточность, и проверить их реалистичность. Параллельно составить платёжный календарь, оценить срочную потребность в ликвидности и согласовать антикризисные меры. Дополнительное финансирование может временно покрыть дефицит денег, но само по себе не устраняет операционный убыток."
   :(negative.length||below.length
-   ?"Бизнес приносит операционную прибыль, но нужно обеспечить своевременные поступления денег и покрытие обязательных платежей. Проверить сроки оплат покупателей, составить платёжный календарь, оценить стоимость и сроки мер по улучшению ликвидности и повторно рассчитать сценарий."
+   ?"Бизнес приносит чистую прибыль, но нужно обеспечить своевременные поступления денег и покрытие обязательных платежей. Проверить сроки оплат покупателей, составить платёжный календарь, оценить стоимость и сроки мер по улучшению ликвидности и повторно рассчитать сценарий."
    :"Сопоставить расчёт с фактическими продажами и платежами, проверить устойчивость результата при снижении выручки и вести регулярный план-факт контроль.");
  add("Что делать дальше",nextSteps);
 }
@@ -270,10 +270,10 @@ function showSimulator(rows,reserve){
  const min=rr=>Math.min(...rr.map(r=>r.cash));
  const values=rr=>[sum(rr,"profit"),sum(rr,"flow"),rr[11].cash,Math.max(0,-min(rr)),Math.max(0,reserve-min(rr))];
  const a=values(rows),b=values(changed);
- const labels=["Операционная прибыль за 12 месяцев","Чистый денежный поток за 12 месяцев","Деньги на конец 12-го месяца","Сколько денег нужно, чтобы не уйти в минус","Сколько денег не хватает до безопасного резерва"];
+ const labels=["Чистая прибыль за 12 месяцев","Чистый денежный поток за 12 месяцев","Деньги на конец 12-го месяца","Сколько денег нужно, чтобы не уйти в минус","Сколько денег не хватает до безопасного резерва"];
  const highlight=el("simHighlights");highlight.replaceChildren();
  const highlightSpecs=[
-  {label:"Операционная прибыль · 12 мес.",index:0,lowerBetter:false},
+  {label:"Чистая прибыль · 12 мес.",index:0,lowerBetter:false},
   {label:"Денежный остаток · конец 12-го мес.",index:2,lowerBetter:false},
   {label:"Дефицит до минимального резерва",index:4,lowerBetter:true}
  ];
@@ -316,9 +316,9 @@ function pnlChart(revenues,profits){
  for(let i=0;i<12;i++)m+='<text x="'+x(i)+'" y="'+(h-9)+'" text-anchor="middle" font-size="10" fill="#8490a3">'+(i+1)+'</text>';
  const revenuePoints=revenues.map((v,i)=>x(i)+','+y(v)).join(" ");
  m+='<polygon points="'+x(0)+','+y(lo)+' '+revenuePoints+' '+x(11)+','+y(lo)+'" fill="url(#pnlRevenueFill)"/>';
- const lines=[{values:revenues,color:"#527ce7",label:"Выручка"},{values:profits,color:"#27ae96",label:"Операционная прибыль"}];
- lines.forEach(line=>{const pts=line.values.map((v,i)=>x(i)+','+y(v)).join(" ");m+='<polyline points="'+pts+'" fill="none" stroke="'+line.color+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';line.values.forEach((v,i)=>{const color=line.label==="Операционная прибыль"&&v<0?"#d45160":line.color;m+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4.8" fill="'+color+'" stroke="#fff" stroke-width="2"><title>'+esc("Месяц "+(i+1)+" · "+line.label+": "+money(v))+'</title></circle>';});});
- svg.setAttribute("viewBox","0 0 520 235");svg.setAttribute("aria-label","Помесячная выручка и операционная прибыль с денежной шкалой, точными значениями и выделением убытков");svg.innerHTML=m;
+ const lines=[{values:revenues,color:"#527ce7",label:"Выручка"},{values:profits,color:"#27ae96",label:"Чистая прибыль"}];
+ lines.forEach(line=>{const pts=line.values.map((v,i)=>x(i)+','+y(v)).join(" ");m+='<polyline points="'+pts+'" fill="none" stroke="'+line.color+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';line.values.forEach((v,i)=>{const color=line.label==="Чистая прибыль"&&v<0?"#d45160":line.color;m+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4.8" fill="'+color+'" stroke="#fff" stroke-width="2"><title>'+esc("Месяц "+(i+1)+" · "+line.label+": "+money(v))+'</title></circle>';});});
+ svg.setAttribute("viewBox","0 0 520 235");svg.setAttribute("aria-label","Помесячная выручка и чистая прибыль с денежной шкалой, точными значениями и выделением убытков");svg.innerHTML=m;
 }
 function cashChart(values,reserve){
  const svg=el("chartCash"),w=520,h=235,p={l:76,r:18,t:17,b:34};
@@ -342,11 +342,11 @@ function cashChart(values,reserve){
 let latest=[];let applied=false;
 function adjustedParams(){const base=Object.fromEntries(ids.map(id=>[id,num(id)]));const [fixed,variable,paid]=["simFixed","simVariable","simPaid"].map(num);if([fixed,variable,paid].some(v=>!Number.isFinite(v)||v<0)||fixed>base.fixed||variable>base.variable||paid>100-base.paid)return null;return {...base,fixed:base.fixed-fixed,variable:base.variable-variable,paid:base.paid+paid};}
 function render(){
- const baseRows=compute();if(!baseRows){latest=[];return;}const activeParams=applied?adjustedParams():Object.fromEntries(ids.map(id=>[id,num(id)]));if(!activeParams){applied=false;return render();}const rows=applied?compute(activeParams,true):baseRows;latest=rows;
+ const baseRows=compute();const reserveValue=num("reserve");if(!baseRows||!Number.isFinite(reserveValue)||reserveValue<0){latest=[];for(const id of ["mRevenue","mProfit","mMargin","mCash"])el(id).textContent="—";for(const id of ["chartPnl","chartCash","ownerConclusion","diagnosis","simHighlights","simTable","table"])el(id).replaceChildren();el("export").disabled=true;el("applySim").disabled=true;if(baseRows){el("status").className="warning";el("status").textContent="Проверьте минимальный денежный резерв.";}return;}el("export").disabled=false;el("applySim").disabled=false;const activeParams=applied?adjustedParams():Object.fromEntries(ids.map(id=>[id,num(id)]));if(!activeParams){applied=false;return render();}const rows=applied?compute(activeParams,true):baseRows;latest=rows;
  el("activeScenario").textContent=applied?"Активный сценарий: после управленческих решений":"Активный сценарий: исходный";el("planTitle").textContent=applied?"Помесячный план — после управленческих решений":"Помесячный план — исходный сценарий";try{localStorage.setItem("finance-navigator-inputs",JSON.stringify({...Object.fromEntries(ids.map(id=>[id,num(id)])),reserve:num("reserve")}))}catch(e){}
  const rev=sum(rows,"revenue"),profit=sum(rows,"profit"),cash=rows[11].cash;
  el("mRevenue").textContent=money(rev);el("mProfit").textContent=money(profit);
- el("mMargin").textContent=(rev?profit/rev*100:0).toLocaleString("ru-RU",{minimumFractionDigits:Math.abs(rev?profit/rev*100:0)<0.1&&profit!==0?2:0,maximumFractionDigits:Math.abs(rev?profit/rev*100:0)<0.1&&profit!==0?2:1})+"%";
+ el("mMargin").textContent=rev===0?"н/д":(profit/rev*100).toLocaleString("ru-RU",{minimumFractionDigits:Math.abs(rev?profit/rev*100:0)<0.1&&profit!==0?2:0,maximumFractionDigits:Math.abs(rev?profit/rev*100:0)<0.1&&profit!==0?2:1})+"%";
  el("mCash").textContent=money(cash);
  el("mProfit").classList.toggle("negative",profit<0);el("mCash").classList.toggle("negative",cash<0);
  pnlChart(rows.map(r=>r.revenue),rows.map(r=>r.profit));
@@ -358,7 +358,7 @@ function render(){
  else if(lowMonths.length){status.className="warning caution";status.textContent="ВНИМАНИЕ: остаток ниже установленного резерва "+money(reserve)+" в месяцах: "+lowMonths.join(", ")+". Минимальный остаток: "+money(Math.min(...rows.map(r=>r.cash)))+".";}
  else{status.className="warning ok";status.textContent="НОРМА: на конец каждого месяца остаток не ниже установленного резерва "+money(reserve)+".";}
  if(Number.isFinite(reserve)&&reserve>=0){showDiagnosis(rows,reserve,activeParams);showOwnerConclusion(rows,baseRows,reserve,applied);showSimulator(baseRows,reserve);}
- const metrics=[["Выручка","revenue"],["Переменные затраты","variable"],["Постоянные расходы","fixed"],["Модельный налог","tax"],["Операционная прибыль","profit"],["Поступления","receipts"],["Чистый денежный поток","flow"],["Остаток денег","cash"]];
+ const metrics=[["Выручка","revenue"],["Переменные затраты","variable"],["Постоянные расходы","fixed"],["Модельный налог","tax"],["Чистая прибыль","profit"],["Поступления","receipts"],["Чистый денежный поток","flow"],["Остаток денег","cash"]];
  el("table").innerHTML=metrics.map(([label,key])=>'<tr><td>'+label+'</td>'+rows.map(r=>'<td'+(r[key]<0?' class="negative"':'')+'>'+fmt(r[key])+'</td>').join("")+'</tr>').join("");
  el("table").parentElement.previousElementSibling?.setAttribute("aria-live","polite");
 }
@@ -385,11 +385,11 @@ el("reset").addEventListener("click",()=>{el("scenario").value="base";ids.forEac
 el("export").addEventListener("click",()=>{
  if(!latest.length)return;
  const keys=["month","revenue","variable","fixed","tax","profit","receipts","flow","cash"];
- const labels=["Месяц","Выручка","Переменные затраты","Постоянные расходы","Модельный налог","Операционная прибыль","Поступления","Чистый денежный поток","Остаток денег"];
+ const labels=["Месяц","Выручка","Переменные затраты","Постоянные расходы","Модельный налог","Чистая прибыль","Поступления","Чистый денежный поток","Остаток денег"];
  const csv="\ufeff"+[labels.join(";"),...latest.map(r=>keys.map(k=>String(Math.round(r[k]*100)/100).replace(".",",")).join(";"))].join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="finance-navigator-plan.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-try{const saved=JSON.parse(localStorage.getItem("finance-navigator-inputs")||"null");if(saved&&ids.every(id=>typeof saved[id]==="number"&&Number.isFinite(saved[id]))){ids.forEach(id=>el(id).value=saved[id]);if(typeof saved.reserve==="number"&&Number.isFinite(saved.reserve)&&saved.reserve>=0)el("reserve").value=saved.reserve}}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("finance-navigator-inputs")||"null");if(saved&&ids.every(id=>typeof saved[id]==="number"&&Number.isFinite(saved[id]))&&compute(saved,true)){ids.forEach(id=>el(id).value=saved[id]);if(typeof saved.reserve==="number"&&Number.isFinite(saved.reserve)&&saved.reserve>=0)el("reserve").value=saved.reserve}}catch(e){}
 el("scenario").value=detectScenario();
 monetaryIds.forEach(formatMoneyInput);
 window.addEventListener("pageshow",()=>monetaryIds.forEach(formatMoneyInput));
