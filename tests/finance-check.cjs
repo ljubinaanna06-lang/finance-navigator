@@ -9,6 +9,7 @@ const {pathToFileURL}=require('node:url');
  await page.route('https://**/*',r=>r.abort());
  await page.goto(pathToFileURL(process.cwd()+'/index.html').href);
  const check=async()=>{const rows=await page.evaluate(()=>compute());assert.equal(rows.length,12);const p=await page.evaluate(()=>Object.fromEntries(ids.map(id=>[id,num(id)])));let cash=p.opening,prev=0;for(let i=0;i<12;i++){const revenue=p.revenue*(1+p.growth/100)**i;const expense=revenue*(p.variable+p.tax)/100+p.fixed;const receipts=revenue*p.paid/100+prev*(1-p.paid/100);cash+=receipts-expense;for(const [key,v] of Object.entries({revenue,profit:revenue-expense,receipts,flow:receipts-expense,cash}))assert.ok(Math.abs(rows[i][key]-v)<0.0001,key);prev=revenue;}return rows;};
+ const font=await page.evaluate(async()=>{const a=await document.fonts.load('400 16px "Manrope Variable"','Финансы');const b=await document.fonts.load('800 16px "Manrope Variable"','Finance');return {a:a.length,b:b.length,loaded:[...a,...b].every(f=>f.status==='loaded'),family:getComputedStyle(document.body).fontFamily};});assert.ok(font.a&&font.b&&font.loaded&&font.family.includes('Manrope Variable'));console.log('PASS local Manrope Cyrillic and Latin font loading');
  const base=await check();assert.equal(base[0].profit,210000);assert.equal(base[0].cash,410000);
  for(const scenario of ['growth','stress','base']){await page.selectOption('#scenario',scenario);await check();}
  console.log('PASS three scenarios and independent monthly calculations');
